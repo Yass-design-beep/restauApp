@@ -1,0 +1,125 @@
+### AUTHENTIFICATION
+
+# 🔹 Inscription (changer email unique à chaque test)
+POST http://127.0.0.1:8000/api/register
+Content-Type: application/json
+
+{
+  "name": "Admin",
+  "email": "admin@example.com",
+  "password": "password",
+  "role": "admin",
+  "phone": "770000000"
+}
+
+###
+
+# 🔹 Connexion
+POST http://127.0.0.1:8000/api/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "password"
+}
+
+###
+
+# 🔹 Profil utilisateur connecté
+GET http://127.0.0.1:8000/api/user
+Authorization: Bearer {{token}}
+
+###
+
+# 🔹 Déconnexion
+POST http://127.0.0.1:8000/api/logout
+Authorization: Bearer {{token}}
+
+
+### GESTION MENU (Admin/Manager)
+
+# 🔹 Créer une catégorie
+POST http://127.0.0.1:8000/api/categories
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Burgers"
+}
+
+###
+
+# 🔹 Lister les catégories
+GET http://127.0.0.1:8000/api/categories
+Authorization: Bearer {{token}}
+
+###
+
+# 🔹 Ajouter un produit
+POST http://127.0.0.1:8000/api/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Cheeseburger",
+  "price": 2500,
+  "category_id": 1
+}
+
+###
+
+# 🔹 Lister les produits
+GET http://127.0.0.1:8000/api/products
+Authorization: Bearer {{token}}
+
+
+### COMMANDES (Caissier/Serveur)
+
+# 🔹 Créer une commande
+POST http://127.0.0.1:8000/api/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "table_id": 1,
+  "items": [
+    { "product_id": 1, "quantity": 2 },
+    { "product_id": 2, "quantity": 1 }
+  ]
+}
+
+###
+
+# 🔹 Lister toutes les commandes
+GET http://127.0.0.1:8000/api/orders
+Authorization: Bearer {{token}}
+
+###
+
+# 🔹 Payer une commande
+POST http://127.0.0.1:8000/api/orders/1/pay
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "amount": 7500,
+  "method": "cash"
+}
+
+
+### CUISINE (KDS)
+
+# 🔹 Voir les commandes en attente
+GET http://127.0.0.1:8000/api/kitchen/orders
+Authorization: Bearer {{token}}
+
+###
+
+# 🔹 Mettre à jour le statut d’une commande
+POST http://127.0.0.1:8000/api/kitchen/orders/1/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "ready"
+}
